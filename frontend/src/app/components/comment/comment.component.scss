@@ -1,0 +1,46 @@
+:host {
+    display: block; 
+}
+
+.comment {
+    border-left: 1px solid #ddd;
+    margin: 0.4rem 0;
+    padding-left: 0.5rem;
+    min-width: 0;
+}
+
+.comment-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: #4a4a4a;
+    flex-wrap: wrap;
+}
+
+.toggle {
+    border: 0;
+    background: none;
+    color: #666;
+    cursor: pointer;
+}
+
+.comment-body {
+    margin-top: 0.4rem;
+    line-height: 1.35;
+    color: #222;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+    box-sizing: border-box;
+}
+
+.comment-body pre,
+.comment-body code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+    overflow-x: auto;
+}

@@ -1,0 +1,17 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f6f6ef;
+    color: #1f1f1f;
+    min-height: 100%;
+}
+
+a {
+    color: inherit;
+}

@@ -1,0 +1,127 @@
+.error {
+    color: #9f1111;
+    margin: 0.5rem 0;
+}
+
+.story-wrap {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0; 
+}
+
+.story-head h1 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.back {
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #111;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    align-self: flex-start;
+}
+
+.story-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 0.9rem;
+    row-gap: 0.4rem;
+    align-items: start;
+    min-width: 0;
+}
+
+.story-head h1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.meta {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+
+.meta {
+    margin-top: 0.5rem;
+    color: #5a5a5a;
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+}
+
+.actions {
+    margin-top: 0.9rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.actions button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.summary {
+    background: #fff9ef;
+    border: 1px solid #eed8b3;
+    border-radius: 8px;
+    padding: 0.9rem;
+}
+
+.summary-top {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.5rem;
+}
+
+.cached {
+    font-size: 0.8rem;
+    background: #e7f7e7;
+    color: #276428;
+    border: 1px solid #acd8ac;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+}
+
+.summary h3 {
+    margin-top: 0.6rem;
+    margin-bottom: 0.3rem;
+}
+
+.summary ul {
+    padding-left: 1.1rem;
+}
+
+.comments {
+    min-width: 0; /* Prevent nested blowout */
+}
+
+.comments h2 {
+    margin-bottom: 0.65rem;
+}
+
+.empty {
+    color: #666;
+}

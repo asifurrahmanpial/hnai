@@ -1,0 +1,31 @@
+<section class="search">
+    <input type="text"
+           name="search"
+           [(ngModel)]="searchTerm"
+           (ngModelChange)="onSearchChange($event)"
+           placeholder="Search by title or author" />
+</section>
+
+<p *ngIf="loading">Loading bookmarks...</p>
+<p class="error"
+   *ngIf="error">{{ error }}</p>
+
+<section *ngIf="!loading && !bookmarks.length"
+         class="empty">No bookmarks found.</section>
+
+<ul class="bookmarks"
+    *ngIf="bookmarks.length">
+    <li *ngFor="let bookmark of bookmarks">
+        <div class="left">
+            <a
+               [routerLink]="['/stories', bookmark.hnId]">{{ bookmark.title }}</a>
+            <p>
+                {{ bookmark.points || 0 }} points by
+                {{ bookmark.author || 'unknown' }} ·
+                {{ bookmark.commentCount || 0 }} comments
+            </p>
+        </div>
+        <button type="button"
+                (click)="removeBookmark(bookmark.hnId)">Remove</button>
+    </li>
+</ul>

@@ -1,0 +1,35 @@
+<section class="tabs">
+    <button *ngFor="let tab of tabs"
+            type="button"
+            [class.active]="tab === activeTab"
+            (click)="switchTab(tab)">
+        {{ tab | titlecase }}
+    </button>
+</section>
+
+<p class="error"
+   *ngIf="error">{{ error }}</p>
+
+<ol class="stories">
+    <li *ngFor="let story of stories; index as i">
+        <div class="headline">
+            <span class="rank">{{ i + 1 }}.</span>
+            <a [routerLink]="['/stories', story.id]">{{ story.title }}</a>
+            <span class="domain">({{ domain(story.url) }})</span>
+        </div>
+        <div class="meta">
+            <span>{{ story.score || 0 }} points</span>
+            <span>by {{ story.by || 'unknown' }}</span>
+            <span>{{ timeAgo(story.time) }}</span>
+            <span>{{ story.descendants || 0 }} comments</span>
+        </div>
+    </li>
+</ol>
+
+<div class="actions">
+    <button type="button"
+            (click)="loadMore()"
+            [disabled]="loading || !hasMore">
+        {{ loading ? 'Loading…' : hasMore ? 'Load More' : 'No More Stories' }}
+    </button>
+</div>

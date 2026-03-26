@@ -1,0 +1,22 @@
+<article class="comment"
+         [style.marginLeft.px]="depth * 18">
+    <header class="comment-head">
+        <button type="button"
+                class="toggle"
+                (click)="collapsed = !collapsed">
+            {{ collapsed ? '[+]' : '[-]' }}
+        </button>
+        <strong>{{ comment.author || 'unknown' }}</strong>
+    </header>
+
+    <div *ngIf="!collapsed"
+         class="comment-body"
+         [innerHTML]="comment.text || ''"></div>
+
+    <section *ngIf="!collapsed && comment.children?.length"
+             class="children">
+        <app-comment *ngFor="let child of comment.children"
+                     [comment]="child"
+                     [depth]="depth + 1"></app-comment>
+    </section>
+</article>

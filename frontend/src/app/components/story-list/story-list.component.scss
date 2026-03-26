@@ -1,0 +1,81 @@
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tabs button {
+    border: 1px solid #d8d8d8;
+    background: #fff;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #ff6600;
+    color: #fff;
+    border-color: #ff6600;
+}
+
+.error {
+    color: #9f1111;
+    margin-bottom: 0.75rem;
+}
+
+.stories {
+    list-style: none;
+}
+
+.stories li {
+    border-bottom: 1px solid #e7e7e7;
+    padding: 0.7rem 0;
+}
+
+.headline {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.rank {
+    color: #888;
+}
+
+.headline a {
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+}
+
+.domain {
+    color: #6e6e6e;
+    font-size: 0.9rem;
+}
+
+.meta {
+    margin-top: 0.3rem;
+    color: #666;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+.actions {
+    margin: 1rem 0;
+}
+
+.actions button {
+    border: 1px solid #cecece;
+    background: #fff;
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.actions button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

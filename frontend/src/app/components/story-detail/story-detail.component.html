@@ -1,0 +1,69 @@
+<p *ngIf="loading">Loading story...</p>
+<p class="error"
+   *ngIf="error">{{ error }}</p>
+
+<section *ngIf="!loading && story"
+         class="story-wrap">
+    <header class="story-head">
+        <button type="button"
+                class="back"
+                (click)="goBack()">← Back</button>
+        <h1>{{ story.title }}</h1>
+
+        <div class="meta">
+            <span>{{ story.points || 0 }} points</span>
+            <span>by {{ story.author || 'unknown' }}</span>
+            <span>{{ story.children.length || 0 }} comments</span>
+            <a *ngIf="story.url"
+               [href]="story.url"
+               target="_blank"
+               rel="noopener noreferrer">Open source</a>
+        </div>
+
+        <div class="actions">
+            <button type="button"
+                    [disabled]="bookmarkBusy"
+                    (click)="toggleBookmark()">
+                {{ isBookmarked ? '★ Remove Bookmark' : '☆ Bookmark Story' }}
+            </button>
+
+            <button type="button"
+                    [disabled]="summarizing"
+                    (click)="summarizeDiscussion()">
+                {{ summarizing ? '⏳ Analysing discussion…' : '🤖 Summarize Discussion' }}
+            </button>
+        </div>
+    </header>
+
+    <p class="error"
+       *ngIf="summaryError">{{ summaryError }}</p>
+
+    <section class="summary"
+             *ngIf="summary">
+        <!-- <div class="themes"
+             *ngIf="summary.themes?.length">
+            <span *ngFor="let theme of summary.themes"
+                  class="theme-tag">{{ theme }}</span>
+        </div> -->
+        <div class="summary-top">
+            <strong>{{ sentimentEmoji(summary.sentiment) }}
+                {{ summary.sentiment | titlecase }}</strong>
+            <span class="cached"
+                  *ngIf="summary.cached">cached</span>
+        </div>
+        <p>{{ summary.summary }}</p>
+        <h3>Key points</h3>
+        <ul>
+            <li *ngFor="let point of summary.keyPoints">{{ point }}</li>
+        </ul>
+    </section>
+
+    <section class="comments">
+        <h2>Discussion</h2>
+        <p *ngIf="!story.children?.length"
+           class="empty">No comments available.</p>
+        <app-comment *ngFor="let comment of story.children"
+                     [comment]="comment"
+                     [depth]="0"></app-comment>
+    </section>
+</section>
